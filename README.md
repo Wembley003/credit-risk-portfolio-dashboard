@@ -1,5 +1,7 @@
 # Credit Risk Portfolio Dashboard
 
+> **Resultado:** EAD **$5,372,000,413 MXN** · pérdida esperada EL = PD × LGD × EAD por segmento · matriz de transición de Markov (roll rates) · etapas IFRS 9 · [tablero en vivo](https://wembley003.github.io/credit-risk-portfolio-dashboard/).
+
 Tablero web de analítica de cartera de crédito, construido con **TypeScript, React + Vite y Recharts**, con una mini API en **Node/Express** y CI + despliegue continuo a **GitHub Pages** con GitHub Actions.
 
 **En vivo:** https://wembley003.github.io/credit-risk-portfolio-dashboard/
@@ -153,3 +155,10 @@ Cada push a `main` que toque `apps/web`, `packages/core` o el workflow de despli
 ejecuta `.github/workflows/deploy.yml`: instala dependencias, construye el front y
 publica `apps/web/dist` en GitHub Pages. La URL en vivo es
 https://wembley003.github.io/credit-risk-portfolio-dashboard/.
+
+
+---
+
+## Contacto
+
+¿Tienes una cartera de crédito y necesitas medir su riesgo? Ofrezco diagnóstico de riesgo de crédito y tableros Power BI para cajas populares, SOFOMs y fintechs: wembleibarra@gmail.com · [LinkedIn](https://www.linkedin.com/in/wembley-ibarra) · [github.com/Wembley003](https://github.com/Wembley003)
