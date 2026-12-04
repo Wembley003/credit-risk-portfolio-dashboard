@@ -38,9 +38,8 @@ HOJAS_BASE = ["Resumen", "Segmentos", "Mensual", "Buckets", "Transiciones"]
 def _snapshot_falso():
     """Dos segmentos, dos meses y una matriz 5x5 chica pero completa."""
     return {
-        "seed": 1,
-        "generatedAt": "2026-11-23T00:00:00.000Z",
-        "currency": "MXN",
+        "generatedAt": "2026-12-04T00:00:00.000Z",
+        "currency": "USD",
         "months": ["2025-12", "2026-01"],
         "segments": [
             {
@@ -78,7 +77,7 @@ def _snapshot_falso():
 
 def _summary_falso():
     return {
-        "currency": "MXN",
+        "currency": "USD",
         "totalExposure": 1_500_000,
         "totalExpectedLoss": 67_000,
         "weightedPd": 0.0533,

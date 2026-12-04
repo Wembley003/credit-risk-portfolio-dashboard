@@ -52,6 +52,21 @@ export function nplRate(segments: Segment[]): number {
   return aggregateBuckets(segments)['90+'] / exposure;
 }
 
+/**
+ * Mora vigente: exposición en 1–29 y 30–59 DPD / exposición total.
+ * Es la mora que todavía está viva (Late / Grace Period), sin lo
+ * castigado: la morosidad DPD 30+ del tablero incluye el 90+, así
+ * que sin este número el 22.19% se lee como si un quinto de la
+ * cartera estuviera atrasada hoy, cuando lo que está atrasado hoy
+ * es el 2.31%.
+ */
+export function lateOnlyRate(segments: Segment[]): number {
+  const exposure = totalExposure(segments);
+  if (exposure === 0) return 0;
+  const buckets = aggregateBuckets(segments);
+  return (buckets['1-29'] + buckets['30-59']) / exposure;
+}
+
 /** Probabilidad de transición (roll rate) del bucket `from` al bucket `to`. */
 export function rollRate(snapshot: PortfolioSnapshot, from: number, to: number): number {
   return snapshot.transitionMatrix[from][to];
@@ -68,8 +83,8 @@ export function isValidTransitionMatrix(matrix: number[][], epsilon = 1e-6): boo
   );
 }
 
-/** Formato de moneda MXN compacto en millones: 1850000000 -> "$1,850 M". */
-export function formatMillionsMxn(value: number): string {
+/** Formato de moneda USD compacto en millones: 721548750 -> "$722 M". */
+export function formatMillionsUsd(value: number): string {
   return `$${(value / 1_000_000).toLocaleString('es-MX', { maximumFractionDigits: 0 })} M`;
 }
 

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mini API en Node/Express con TypeScript que expone el portafolio sintético de crédito.",
+  "description": "Mini API en Node/Express con TypeScript que expone la cartera real LendingClub.",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",

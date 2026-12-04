@@ -71,8 +71,12 @@ export default function App() {
               <SegmentTable segments={state.data.segments} />
             </div>
             <p className="footnote">
-              Datos sintéticos con semilla reproducible (semilla {state.data.seed}), generados
-              en el navegador — no son datos reales de ningún cliente. Metodología basada en el
+              Datos reales: LendingClub, 50,000 préstamos personales sin garantía,
+              2007–2018 (Hugging Face zyplai/stabilization-uplift, train split;
+              SHA-256 5780cb18…eb69ab; descargado 4 dic 2026). La matriz de
+              transición es un supuesto calibrado, no tasas observadas. El
+              bucket 60–89 DPD es 0 por construcción: una foto fija no muestra
+              cuánto lleva un crédito en cada bucket. Metodología basada en el
               proyecto Python{' '}
               <a
                 href="https://github.com/Wembley003/credit-risk-portfolio-analytics"

@@ -155,7 +155,6 @@ def build_tables(snapshot, summary):
         "morosidad": summary["delinquencyRate"],
         "npl": summary["nplRate"],
         "segmentos": summary["segments"],
-        "semilla": snapshot["seed"],
         "generado_en": snapshot["generatedAt"],
     }
     return {
@@ -308,8 +307,8 @@ def main(argv=None):
         return 1
     resumen = written["resumen"]
     print(f"Segmentos:          {resumen['segmentos']}")
-    print(f"Exposición total:   ${resumen['exposicion_total']:,.2f} MXN")
-    print(f"Pérdida esperada:   ${resumen['perdida_esperada_total']:,.2f} MXN")
+    print(f"Exposición total:   ${resumen['exposicion_total']:,.2f} USD")
+    print(f"Pérdida esperada:   ${resumen['perdida_esperada_total']:,.2f} USD")
     print(f"PD ponderada:       {resumen['pd_ponderada']:.4f}")
     print(f"Excel:              {written['excel']}")
     print(f"SQLite:             {written['sqlite']}")

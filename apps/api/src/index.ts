@@ -3,7 +3,7 @@ import express from 'express';
 import {
   aggregateBuckets,
   delinquencyRate,
-  formatMillionsMxn,
+  formatMillionsUsd,
   generatePortfolioSnapshot,
   nplRate,
   totalExpectedLoss,
@@ -16,7 +16,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-/** El snapshot se genera una vez al arrancar el servidor (semilla fija). */
+/** El snapshot real se carga una vez al arrancar el servidor. */
 const snapshot = generatePortfolioSnapshot();
 
 app.get('/', (_req, res) => {
@@ -24,7 +24,6 @@ app.get('/', (_req, res) => {
     service: 'credit-risk-portfolio-api',
     version: '1.0.0',
     currency: snapshot.currency,
-    seed: snapshot.seed,
     endpoints: [
       'GET /health',
       'GET /api/portfolio',
@@ -42,7 +41,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', generatedAt: snapshot.generatedAt });
 });
 
-/** Snapshot completo del portafolio sintético. */
+/** Snapshot completo de la cartera real LendingClub. */
 app.get('/api/portfolio', (_req, res) => {
   res.json(snapshot);
 });
@@ -51,9 +50,9 @@ app.get('/api/summary', (_req, res) => {
   res.json({
     currency: snapshot.currency,
     totalExposure: totalExposure(snapshot.segments),
-    totalExposureFormatted: formatMillionsMxn(totalExposure(snapshot.segments)),
+    totalExposureFormatted: formatMillionsUsd(totalExposure(snapshot.segments)),
     totalExpectedLoss: totalExpectedLoss(snapshot.segments),
-    totalExpectedLossFormatted: formatMillionsMxn(totalExpectedLoss(snapshot.segments)),
+    totalExpectedLossFormatted: formatMillionsUsd(totalExpectedLoss(snapshot.segments)),
     weightedPd: weightedPd(snapshot.segments),
     weightedLgd: weightedLgd(snapshot.segments),
     delinquencyRate: delinquencyRate(snapshot.segments),

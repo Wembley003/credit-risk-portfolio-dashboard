@@ -1,7 +1,8 @@
 import {
   delinquencyRate,
-  formatMillionsMxn,
+  formatMillionsUsd,
   formatPct,
+  lateOnlyRate,
   nplRate,
   totalExpectedLoss,
   totalExposure,
@@ -17,13 +18,13 @@ export function SummaryCards({ segments }: Props) {
   const cards = [
     {
       label: 'Exposición total (EAD)',
-      value: formatMillionsMxn(totalExposure(segments)),
-      note: 'Suma de la exposición de los 5 segmentos',
+      value: formatMillionsUsd(totalExposure(segments)),
+      note: 'Suma de la exposición de los 7 grados (A–G), en USD',
     },
     {
       label: 'Pérdida esperada (EL)',
-      value: formatMillionsMxn(totalExpectedLoss(segments)),
-      note: 'EL = PD × LGD × EAD',
+      value: formatMillionsUsd(totalExpectedLoss(segments)),
+      note: 'EL = PD × LGD × EAD, con LGD primaria',
     },
     {
       label: 'PD ponderada',
@@ -33,7 +34,12 @@ export function SummaryCards({ segments }: Props) {
     {
       label: 'Morosidad (DPD 30+)',
       value: formatPct(delinquencyRate(segments)),
-      note: 'Exposición en 30+ DPD / exposición total',
+      note: 'Incluye exposición castigada (90+); ver mora vigente',
+    },
+    {
+      label: 'Mora vigente (Late/Grace)',
+      value: formatPct(lateOnlyRate(segments)),
+      note: 'Atraso vivo, sin castigados (buckets 1–29 y 30–59)',
     },
     {
       label: 'Cartera vencida (90+)',

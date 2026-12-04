@@ -32,13 +32,14 @@ ACCESS_DIR = REPO / "access"
 ACCDB = ACCESS_DIR / "credit-risk-dashboard.accdb"
 
 # Filas de las tablas de juguete: 2 segmentos, 2 meses, 5 buckets,
-# matriz 5x5 = 25 transiciones y 10 pares del resumen.
+# matriz 5x5 = 25 transiciones y 9 pares del resumen (sin semilla:
+# el snapshot real no depende de ninguna).
 FILAS_ESPERADAS = {
     "segmentos": 2,
     "mensual": 2,
     "buckets": 5,
     "transiciones": 25,
-    "resumen": 10,
+    "resumen": 9,
 }
 
 JARS = ["jackcess-4.0.5.jar", "commons-lang3-3.14.0.jar",
@@ -96,12 +97,12 @@ def test_accdb_del_repo_existe_y_tiene_las_tablas():
         capture_output=True, text=True, check=True,
     )
     tablas = {ln.strip() for ln in out.stdout.splitlines() if ln.strip()}
-    # El .accdb del repo viene de la exportación real: 5 segmentos,
-    # 12 meses, 5 buckets, 25 transiciones y 10 pares de resumen.
+    # El .accdb del repo viene de la exportación real: 7 grados,
+    # 12 meses, 5 buckets, 25 transiciones y 9 pares de resumen.
     assert tablas == {"segmentos", "mensual", "buckets", "transiciones",
                       "resumen"}
-    for nombre, filas in {"segmentos": 5, "mensual": 12, "buckets": 5,
-                          "transiciones": 25, "resumen": 10}.items():
+    for nombre, filas in {"segmentos": 7, "mensual": 12, "buckets": 5,
+                          "transiciones": 25, "resumen": 9}.items():
         assert _conteo_mdb(ACCDB, nombre) == filas
 
 

@@ -4,9 +4,10 @@ import {
   aggregateBuckets,
   delinquencyRate,
   expectedLoss,
-  formatMillionsMxn,
+  formatMillionsUsd,
   formatPct,
   isValidTransitionMatrix,
+  lateOnlyRate,
   nplRate,
   totalExpectedLoss,
   totalExposure,
@@ -67,11 +68,14 @@ describe('morosidad', () => {
     // (2.5 + 1.5 + 1.0) / 100 = 5%
     expect(delinquencyRate(segments)).toBeCloseTo(0.05, 6);
     expect(nplRate(segments)).toBeCloseTo(0.01, 6);
+    // Mora vigente (1–29 + 30–59) / 100 = 7.5%
+    expect(lateOnlyRate(segments)).toBeCloseTo(0.075, 6);
   });
 
   it('devuelve 0 con portafolio vacío', () => {
     expect(delinquencyRate([])).toBe(0);
     expect(nplRate([])).toBe(0);
+    expect(lateOnlyRate([])).toBe(0);
     expect(totalExposure([])).toBe(0);
   });
 });
@@ -95,8 +99,9 @@ describe('matriz de transición', () => {
 });
 
 describe('formato', () => {
-  it('formatea millones de MXN', () => {
-    expect(formatMillionsMxn(1_850_000_000)).toBe('$1,850 M');
+  it('formatea millones de USD', () => {
+    expect(formatMillionsUsd(721_548_750)).toBe('$722 M');
+    expect(formatMillionsUsd(1_850_000_000)).toBe('$1,850 M');
   });
 
   it('formatea porcentajes', () => {

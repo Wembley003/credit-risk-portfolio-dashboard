@@ -2,7 +2,7 @@
   "tables": [
     {
       "name": "segmentos",
-      "rows": 5,
+      "rows": 7,
       "columns": [
         {
           "name": "segmento",
@@ -165,7 +165,7 @@
     },
     {
       "name": "resumen",
-      "rows": 10,
+      "rows": 9,
       "columns": [
         {
           "name": "metrica",

@@ -26,7 +26,7 @@ export interface Segment {
   id: string;
   name: string;
   accounts: number;
-  /** Exposición (EAD) en MXN. */
+  /** Exposición (EAD) en USD (préstamos LendingClub). */
   exposure: number;
   /** Probabilidad de incumplimiento (0..1). */
   pd: number;
@@ -40,7 +40,7 @@ export interface Segment {
 export interface MonthPoint {
   /** 'YYYY-MM' */
   month: string;
-  /** Etiqueta en español, p. ej. 'Dic 2025'. */
+  /** Etiqueta en inglés, p. ej. 'Apr 2017' (vintages LendingClub). */
   label: string;
   exposure: number;
   expectedLoss: number;
@@ -50,10 +50,14 @@ export interface MonthPoint {
   nplRate: number;
 }
 
+/**
+ * Snapshot de la cartera real LendingClub (50,000 préstamos).
+ * Sin semilla: los datos reales no dependen de ninguna semilla.
+ */
 export interface PortfolioSnapshot {
+  /** Fecha del corte de datos reales (descarga y agregación). */
   generatedAt: string;
-  seed: number;
-  currency: 'MXN';
+  currency: 'USD';
   /** Meses cubiertos, de más antiguo a más reciente. */
   months: string[];
   segments: Segment[];

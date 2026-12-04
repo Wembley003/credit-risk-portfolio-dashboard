@@ -2,7 +2,7 @@
   "name": "credit-risk-portfolio-dashboard",
   "private": true,
   "version": "1.0.0",
-  "description": "Tablero web de analítica de cartera de crédito (EL = PD x LGD x EAD, matrices de transición de Markov) con datos sintéticos reproducibles.",
+  "description": "Tablero web de analítica de cartera de crédito (EL = PD x LGD x EAD, matrices de transición de Markov) con datos reales de LendingClub (50,000 préstamos).",
   "workspaces": [
     "apps/*",
     "packages/*"

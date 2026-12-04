@@ -20,7 +20,9 @@ export function TransitionMatrix({ matrix }: Props) {
       <h3>Matriz de transición de Markov (roll rates)</h3>
       <p className="chart-note">
         Probabilidad de que un crédito migre de un bucket de morosidad a otro en el
-        siguiente mes. Cada fila suma 100%.
+        siguiente mes. Cada fila suma 100%. Matriz calibrada (supuesto), no roll
+        rates observados: de un solo corte de la cartera no se puede medir cómo
+        migran los créditos.
       </p>
       <div className="table-scroll">
         <table className="matrix-table">

@@ -2,7 +2,7 @@ import {
   delinquencyRate,
   expectedLoss,
   formatInt,
-  formatMillionsMxn,
+  formatMillionsUsd,
   formatPct,
 } from '@credit-risk/core';
 import type { Segment } from '@credit-risk/core';
@@ -19,7 +19,7 @@ export function SegmentTable({ segments }: Props) {
         <table className="data-table">
           <thead>
             <tr>
-              <th>Segmento</th>
+              <th>Grado</th>
               <th>Cuentas</th>
               <th>Exposición (EAD)</th>
               <th>PD</th>
@@ -34,10 +34,10 @@ export function SegmentTable({ segments }: Props) {
               <tr key={s.id}>
                 <td>{s.name}</td>
                 <td>{formatInt(s.accounts)}</td>
-                <td>{formatMillionsMxn(s.exposure)}</td>
+                <td>{formatMillionsUsd(s.exposure)}</td>
                 <td>{formatPct(s.pd, 2)}</td>
                 <td>{formatPct(s.lgd)}</td>
-                <td>{formatMillionsMxn(expectedLoss(s))}</td>
+                <td>{formatMillionsUsd(expectedLoss(s))}</td>
                 <td>{formatPct(delinquencyRate([s]))}</td>
                 <td>
                   {formatPct(s.ifrs9.stage1, 0)} / {formatPct(s.ifrs9.stage2, 0)} /{' '}

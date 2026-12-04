@@ -1,4 +1,4 @@
-import { expectedLoss, formatMillionsMxn } from '@credit-risk/core';
+import { expectedLoss, formatMillionsUsd } from '@credit-risk/core';
 import type { MonthPoint, Segment } from '@credit-risk/core';
 import {
   Bar,
@@ -15,7 +15,7 @@ import {
 } from 'recharts';
 import { DPD_BUCKETS, DPD_LABELS } from '@credit-risk/core';
 
-const SEGMENT_COLORS = ['#2563eb', '#0891b2', '#059669', '#d97706', '#7c3aed'];
+const SEGMENT_COLORS = ['#2563eb', '#0891b2', '#059669', '#d97706', '#7c3aed', '#db2777', '#475569'];
 const BUCKET_COLORS: Record<string, string> = {
   '0': '#059669',
   '1-29': '#84cc16',
@@ -31,7 +31,7 @@ interface MonthlyTrendProps {
 export function MonthlyTrend({ monthly }: MonthlyTrendProps) {
   const data = monthly.map((m) => ({
     mes: m.label,
-    'Pérdida esperada (MXN M)': Math.round(m.expectedLoss / 1_000_000),
+    'Pérdida esperada (USD M)': Math.round(m.expectedLoss / 1_000_000),
     'Morosidad 30+ (%)': Number((m.delinquencyRate * 100).toFixed(2)),
   }));
   return (
@@ -65,7 +65,7 @@ export function MonthlyTrend({ monthly }: MonthlyTrendProps) {
             <Line
               yAxisId="el"
               type="monotone"
-              dataKey="Pérdida esperada (MXN M)"
+              dataKey="Pérdida esperada (USD M)"
               stroke="#2563eb"
               strokeWidth={2}
               dot={false}
@@ -92,8 +92,8 @@ interface SegmentElProps {
 export function SegmentExpectedLoss({ segments }: SegmentElProps) {
   const data = segments.map((s) => ({
     segmento: s.name,
-    'Pérdida esperada (MXN M)': Math.round(expectedLoss(s) / 1_000_000),
-    'Exposición (MXN M)': Math.round(s.exposure / 1_000_000),
+    'Pérdida esperada (USD M)': Math.round(expectedLoss(s) / 1_000_000),
+    'Exposición (USD M)': Math.round(s.exposure / 1_000_000),
   }));
   return (
     <div className="chart-card">
@@ -105,7 +105,7 @@ export function SegmentExpectedLoss({ segments }: SegmentElProps) {
             <XAxis type="number" tick={{ fontSize: 12 }} tickFormatter={(v: number) => `$${v} M`} />
             <YAxis type="category" dataKey="segmento" width={130} tick={{ fontSize: 12 }} />
             <Tooltip formatter={(value) => [`$${value} M`, 'Pérdida esperada']} />
-            <Bar dataKey="Pérdida esperada (MXN M)" radius={[0, 4, 4, 0]}>
+            <Bar dataKey="Pérdida esperada (USD M)" radius={[0, 4, 4, 0]}>
               {data.map((_, i) => (
                 <Cell key={i} fill={SEGMENT_COLORS[i % SEGMENT_COLORS.length]} />
               ))}
@@ -126,7 +126,7 @@ export function BucketDistribution({ segments }: SegmentElProps) {
   }));
   return (
     <div className="chart-card">
-      <h3>Distribución de la exposición por bucket de morosidad (MXN M)</h3>
+      <h3>Distribución de la exposición por bucket de morosidad (USD M)</h3>
       <div className="chart-box">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 8 }}>
@@ -142,7 +142,7 @@ export function BucketDistribution({ segments }: SegmentElProps) {
         </ResponsiveContainer>
       </div>
       <p className="chart-note">
-        Exposición total por segmento: {segments.map((s) => `${s.name} ${formatMillionsMxn(s.exposure)}`).join(' · ')}
+        Exposición total por segmento: {segments.map((s) => `${s.name} ${formatMillionsUsd(s.exposure)}`).join(' · ')}
       </p>
     </div>
   );

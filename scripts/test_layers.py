@@ -1,8 +1,8 @@
 """Pruebas de la estructura por capas del tablero.
 
 Las tres capas del proyecto (Bronce/Plata/Oro NO aplica aquí: no hay
-un ETL con staging crudo → limpio → agregado; el snapshot se genera
-sintético en memoria y se sirve tal cual). El monorepo ya separa las
+un ETL con staging crudo → limpio → agregado; el snapshot son
+agregados reales calculados fuera del repo y servidos tal cual). El monorepo ya separa las
 capas por paquete, así que la prueba verifica que esa separación se
 respete en los imports:
 
